@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BukuNesia — Profil</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <a class="logo-area" href="beranda.html">
+      <img src="logo.svg" alt="Logo BukuNesia"/>
+      <span>BukuNesia</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="beranda.html">🏠 Beranda</a></li>
+        <li><a href="transaksi.html">🛒 Transaksi</a></li>
+        <li><a href="profil.html" class="active">📖 Profil</a></li>
+        <li><a href="login.html">🔐 Login</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="beranda.html">🏠 Beranda</a></li>
+      <li><a href="transaksi.html">🛒 Transaksi</a></li>
+      <li><a href="profil.html" class="active">📖 Profil</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </div>
+
+  <section class="page-hero">
+    <h1>📖 Profil Aplikasi</h1>
+    <p>Deskripsi lengkap tentang BukuNesia</p>
+  </section>
+
+  <!-- PROFIL UTAMA -->
+  <section class="content">
+    <div class="container">
+      <div class="profile-grid">
+
+        <!-- Kolom Kiri -->
+        <div class="profile-card">
+          <div class="big-icon">📚</div>
+          <h3>BukuNesia</h3>
+          <p>"Membaca adalah jendela dunia tanpa batas"</p>
+          <div class="divider" style="border-color: rgba(255,255,255,0.1); margin:1rem 0;"></div>
+          <div style="text-align:left; font-size:0.85rem; color:#9aaabe;">
+            <p style="margin-bottom:0.5rem;">📍 Tangerang Selatan, Banten</p>
+            <p style="margin-bottom:0.5rem;">✉️ bukunesia@mail.id</p>
+            <p>📞 (021) 742-7010</p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan -->
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+
+          <div class="info-card">
+            <h4>📌 Tentang BukuNesia</h4>
+            <p>
+              <strong>BukuNesia</strong> adalah platform katalog dan pemesanan buku online yang
+              dirancang untuk memudahkan para pecinta buku dalam menemukan dan memesan buku favorit
+              mereka. Website ini menyediakan koleksi buku dari berbagai genre mulai dari fiksi,
+              non-fiksi, self-development, bisnis, hingga sains.
+            </p>
+            <p>
+              Dibangun menggunakan teknologi web dasar — HTML5, CSS3, dan JavaScript —
+              BukuNesia menampilkan antarmuka yang bersih, responsif di semua ukuran layar,
+              dan mudah digunakan oleh siapa saja.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h4>⚙️ Fitur Utama</h4>
+            <ul class="feature-list">
+              <li>🏠 Halaman Beranda dengan panduan langkah penggunaan aplikasi</li>
+              <li>🛒 Form transaksi pemesanan buku dengan validasi JavaScript</li>
+              <li>📋 Daftar transaksi dinamis yang tersimpan saat sesi berlangsung</li>
+              <li>🔐 Halaman login dengan validasi input dan show/hide password</li>
+              <li>📱 Tampilan responsif untuk desktop, tablet, dan mobile (media query)</li>
+              <li>🎨 Desain modern bertema buku dengan palet navy dan gold</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h4>💻 Teknologi yang Digunakan</h4>
+            <div class="chips">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Flexbox</span>
+              <span class="chip">CSS Grid</span>
+              <span class="chip">Media Query</span>
+              <span class="chip">Google Fonts</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEMBUAT -->
+  <section class="content alt">
+    <div class="container">
+      <h2 class="section-title">👨‍💻 Pembuat Aplikasi</h2>
+      <p class="section-sub">Identitas mahasiswa pembuat proyek</p>
+      <div style="max-width:420px; margin:0 auto;">
+        <div class="card" style="text-align:center;">
+          <div class="card-icon">🎓</div>
+          <h4>Mahasiswa</h4>
+          <p>Program Studi Sistem Informasi</p>
+          <p>Fakultas Ilmu Komputer</p>
+          <p>Universitas Pamulang</p>
+          <div class="divider"></div>
+          <p style="color:var(--navy); font-weight:600;">Mata Kuliah: Pemrograman Web I</p>
+          <p style="color:var(--muted); font-size:0.85rem; margin-top:0.3rem;">
+            Dosen: Hananing Sumaningdiah Larasati
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>©️ 2025 <strong>BukuNesia</strong> — Universitas Pamulang | Pemrograman Web I</p>
+    <p style="margin-top:0.3rem;">Dosen: Hananing Sumaningdiah Larasati</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

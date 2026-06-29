@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BukuNesia — Transaksi</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <a class="logo-area" href="beranda.html">
+      <img src="logo.svg" alt="Logo BukuNesia"/>
+      <span>BukuNesia</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="beranda.html">🏠 Beranda</a></li>
+        <li><a href="transaksi.html" class="active">🛒 Transaksi</a></li>
+        <li><a href="profil.html">📖 Profil</a></li>
+        <li><a href="login.html">🔐 Login</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="beranda.html">🏠 Beranda</a></li>
+      <li><a href="transaksi.html" class="active">🛒 Transaksi</a></li>
+      <li><a href="profil.html">📖 Profil</a></li>
+      <li><a href="login.html">🔐 Login</a></li>
+    </ul>
+  </div>
+
+  <section class="page-hero">
+    <h1>📋 Halaman Transaksi</h1>
+    <p>Isi form pemesanan dan lihat daftar transaksi kamu</p>
+  </section>
+
+  <!-- ======= FORM TRANSAKSI ======= -->
+  <section class="content">
+    <div class="container">
+      <h2 class="section-title">Form Pemesanan Buku</h2>
+      <p class="section-sub">Isi semua data dengan lengkap lalu klik Simpan</p>
+
+      <div class="form-wrap">
+        <div id="alertBox" class="alert"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Pembeli <span class="required">*</span></label>
+            <input type="text" id="namaPembeli" placeholder="Nama lengkap"/>
+            <span class="error-msg" id="errNama"></span>
+          </div>
+          <div class="form-group">
+            <label>Nomor Telepon <span class="required">*</span></label>
+            <input type="text" id="noTelp" placeholder="08xxxxxxxxxx"/>
+            <span class="error-msg" id="errTelp"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Judul Buku <span class="required">*</span></label>
+            <select id="judulBuku">
+              <option value="">-- Pilih Buku --</option>
+              <option value="Laskar Pelangi - Rp 85.000">Laskar Pelangi — Rp 85.000</option>
+              <option value="Bumi Manusia - Rp 95.000">Bumi Manusia — Rp 95.000</option>
+              <option value="Atomic Habits - Rp 110.000">Atomic Habits — Rp 110.000</option>
+              <option value="Rich Dad Poor Dad - Rp 99.000">Rich Dad Poor Dad — Rp 99.000</option>
+              <option value="Sapiens - Rp 125.000">Sapiens — Rp 125.000</option>
+              <option value="Perahu Kertas - Rp 80.000">Perahu Kertas — Rp 80.000</option>
+              <option value="The Alchemist - Rp 90.000">The Alchemist — Rp 90.000</option>
+              <option value="Dilan 1990 - Rp 75.000">Dilan 1990 — Rp 75.000</option>
+            </select>
+            <span class="error-msg" id="errBuku"></span>
+          </div>
+          <div class="form-group">
+            <label>Jumlah <span class="required">*</span></label>
+            <input type="number" id="jumlah" min="1" placeholder="Contoh: 2"/>
+            <span class="error-msg" id="errJumlah"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kategori <span class="required">*</span></label>
+            <select id="kategori">
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Fiksi">Fiksi</option>
+              <option value="Non-Fiksi">Non-Fiksi</option>
+              <option value="Self-Development">Self-Development</option>
+              <option value="Bisnis">Bisnis</option>
+              <option value="Sains">Sains</option>
+            </select>
+            <span class="error-msg" id="errKategori"></span>
+          </div>
+          <div class="form-group">
+            <label>Metode Pengiriman <span class="required">*</span></label>
+            <select id="pengiriman">
+              <option value="">-- Pilih Pengiriman --</option>
+              <option value="JNE Regular">JNE Regular</option>
+              <option value="JNE Express">JNE Express</option>
+              <option value="SiCepat">SiCepat</option>
+              <option value="Ambil di Toko">Ambil di Toko</option>
+            </select>
+            <span class="error-msg" id="errKirim"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Alamat Pengiriman <span class="required">*</span></label>
+          <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+          <span class="error-msg" id="errAlamat"></span>
+        </div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="simpanTransaksi()" style="flex:1;">
+            💾 Simpan Transaksi
+          </button>
+          <button class="btn" onclick="resetForm()"
+            style="background:var(--cream2); color:var(--navy); flex:1;">
+            🔄 Reset Form
+          </button>
+        </div>
+      </div>
+
+      <!-- Link ke Daftar Transaksi -->
+      <div style="text-align:center; margin-top:2rem;">
+        <a href="#daftarTransaksi" class="btn btn-navy" style="display:inline-flex; width:auto; padding:0.7rem 2rem;">
+          📋 Lihat Daftar Transaksi ↓
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= DAFTAR TRANSAKSI ======= -->
+  <section class="content alt" id="daftarTransaksi">
+    <div class="container">
+      <h2 class="section-title">📋 Daftar Transaksi</h2>
+      <p class="section-sub">Riwayat semua transaksi yang telah disimpan</p>
+
+      <div id="emptyMsg" style="text-align:center; padding:2rem; color:var(--muted);">
+        <div style="font-size:3rem; margin-bottom:0.5rem;">📭</div>
+        <p>Belum ada transaksi. Silakan isi form di atas dan klik Simpan.</p>
+      </div>
+
+      <div class="table-wrap" id="tableWrap" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Pembeli</th>
+              <th>Judul Buku</th>
+              <th>Jumlah</th>
+              <th>Kategori</th>
+              <th>Pengiriman</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>©️ 2025 <strong>BukuNesia</strong> — Universitas Pamulang | Pemrograman Web I</p>
+    <p style="margin-top:0.3rem;">Dosen: Hananing Sumaningdiah Larasati</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    let count = 0;
+
+    function simpanTransaksi() {
+      // Ambil nilai
+      const nama      = document.getElementById('namaPembeli').value.trim();
+      const telp      = document.getElementById('noTelp').value.trim();
+      const buku      = document.getElementById('judulBuku').value;
+      const jumlah    = document.getElementById('jumlah').value.trim();
+      const kategori  = document.getElementById('kategori').value;
+      const kirim     = document.getElementById('pengiriman').value;
+      const alamat    = document.getElementById('alamat').value.trim();
+      const alertBox  = document.getElementById('alertBox');
+
+      // Reset error
+      ['errNama','errTelp','errBuku','errJumlah','errKategori','errKirim','errAlamat']
+        .forEach(id => document.getElementById(id).textContent = '');
+      alertBox.style.display = 'none';
+
+      // Validasi
+      let valid = true;
+
+      if (!nama) { document.getElementById('errNama').textContent = 'Nama tidak boleh kosong!'; valid = false; }
+      if (!telp) { document.getElementById('errTelp').textContent = 'Nomor telepon tidak boleh kosong!'; valid = false; }
+      if (!buku) { document.getElementById('errBuku').textContent = 'Pilih salah satu buku!'; valid = false; }
+      if (!jumlah || parseInt(jumlah) < 1 || isNaN(parseInt(jumlah))) {
+        document.getElementById('errJumlah').textContent = 'Jumlah minimal 1!'; valid = false;
+      }
+      if (!kategori) { document.getElementById('errKategori').textContent = 'Pilih kategori!'; valid = false; }
+      if (!kirim)    { document.getElementById('errKirim').textContent = 'Pilih metode pengiriman!'; valid = false; }
+      if (!alamat)   { document.getElementById('errAlamat').textContent = 'Alamat tidak boleh kosong!'; valid = false; }
+
+      if (!valid) {
+        alertBox.className = 'alert alert-error';
+        alertBox.style.display = 'block';
+        alertBox.textContent = '⚠️ Harap lengkapi semua kolom yang wajib diisi!';
+        alertBox.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      // Tambah ke tabel
+      count++;
+      const now   = new Date();
+      const waktu = now.toLocaleDateString('id-ID') + ' '
+                  + now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+
+      const tbody = document.getElementById('tableBody');
+      const tr    = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${count}</td>
+        <td><strong>${nama}</strong></td>
+        <td>${buku}</td>
+        <td><span class="badge badge-gold">${jumlah} buku</span></td>
+        <td><span class="badge badge-green">${kategori}</span></td>
+        <td>${kirim}</td>
+        <td style="font-size:0.8rem; color:var(--muted);">${waktu}</td>
+      `;
+      tbody.appendChild(tr);
+
+      document.getElementById('tableWrap').style.display = 'block';
+      document.getElementById('emptyMsg').style.display  = 'none';
+
+      alertBox.className = 'alert alert-success';
+      alertBox.style.display = 'block';
+      alertBox.textContent = `✅ Transaksi berhasil disimpan! Terima kasih, ${nama}.`;
+      alertBox.scrollIntoView({ behavior: 'smooth' });
+
+      resetForm(false);
+    }
+
+    function resetForm(showAlert = true) {
+      ['namaPembeli','noTelp','jumlah','alamat'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      ['judulBuku','kategori','pengiriman'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      ['errNama','errTelp','errBuku','errJumlah','errKategori','errKirim','errAlamat']
+        .forEach(id => document.getElementById(id).textContent = '');
+      if (!showAlert) document.getElementById('alertBox').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
